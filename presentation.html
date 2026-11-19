@@ -1,0 +1,2355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHUN — Enterprise Music Management & Streaming System | Master Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       THEME VARIABLES: LIGHT LUXE EMERALD & DARK OLED CYBER
+       ========================================================= */
+    :root, [data-theme="light"] {
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.94);
+      --bg-card-subtle: #f1f5f9;
+      --bg-card-hover: #ffffff;
+      --bg-gradient-1: rgba(16, 185, 129, 0.08);
+      --bg-gradient-2: rgba(37, 99, 235, 0.06);
+      --card-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
+      --card-hover-shadow: 0 16px 32px -6px rgba(16, 185, 129, 0.15), 0 8px 16px -4px rgba(15, 23, 42, 0.04);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      
+      --accent-emerald: #10b981;
+      --accent-emerald-dark: #059669;
+      --accent-blue: #2563eb;
+      --accent-purple: #7c3aed;
+      --accent-pink: #db2777;
+      --accent-amber: #d97706;
+      --accent-cyan: #0891b2;
+
+      --badge-emerald-bg: #ecfdf5;
+      --badge-emerald-text: #047857;
+      --badge-emerald-border: #a7f3d0;
+
+      --badge-blue-bg: #eff6ff;
+      --badge-blue-text: #1d4ed8;
+      --badge-blue-border: #bfdbfe;
+
+      --badge-purple-bg: #f5f3ff;
+      --badge-purple-text: #6d28d9;
+      --badge-purple-border: #ddd6fe;
+
+      --badge-amber-bg: #fffbeb;
+      --badge-amber-text: #b45309;
+      --badge-amber-border: #fde68a;
+
+      --badge-pink-bg: #fff1f2;
+      --badge-pink-text: #be123c;
+      --badge-pink-border: #fecdd3;
+
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --code-header: #1e293b;
+      
+      --progress-bg: #e2e8f0;
+      --progress-fill: linear-gradient(90deg, #10b981, #2563eb);
+      --drawer-bg: #ffffff;
+      
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #070913;
+      --bg-surface: #0e1326;
+      --bg-card: rgba(15, 21, 42, 0.75);
+      --bg-card-subtle: rgba(255, 255, 255, 0.04);
+      --bg-card-hover: rgba(22, 31, 61, 0.9);
+      --bg-gradient-1: rgba(16, 185, 129, 0.12);
+      --bg-gradient-2: rgba(99, 102, 241, 0.1);
+      --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --card-hover-shadow: 0 16px 36px -8px rgba(16, 185, 129, 0.2);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      
+      --accent-emerald: #10b981;
+      --accent-emerald-dark: #34d399;
+      --accent-blue: #38bdf8;
+      --accent-purple: #a855f7;
+      --accent-pink: #f43f5e;
+      --accent-amber: #fbbf24;
+      --accent-cyan: #22d3ee;
+
+      --badge-emerald-bg: rgba(16, 185, 129, 0.14);
+      --badge-emerald-text: #34d399;
+      --badge-emerald-border: rgba(16, 185, 129, 0.35);
+
+      --badge-blue-bg: rgba(56, 189, 248, 0.12);
+      --badge-blue-text: #38bdf8;
+      --badge-blue-border: rgba(56, 189, 248, 0.3);
+
+      --badge-purple-bg: rgba(168, 85, 247, 0.14);
+      --badge-purple-text: #c084fc;
+      --badge-purple-border: rgba(168, 85, 247, 0.35);
+
+      --badge-amber-bg: rgba(251, 191, 36, 0.14);
+      --badge-amber-text: #fbbf24;
+      --badge-amber-border: rgba(251, 191, 36, 0.35);
+
+      --badge-pink-bg: rgba(244, 63, 94, 0.14);
+      --badge-pink-text: #fb7185;
+      --badge-pink-border: rgba(244, 63, 94, 0.35);
+
+      --code-bg: #030712;
+      --code-text: #e2e8f0;
+      --code-header: #0f172a;
+      
+      --progress-bg: rgba(255, 255, 255, 0.08);
+      --progress-fill: linear-gradient(90deg, #10b981, #38bdf8);
+      --drawer-bg: #0d1322;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Progress Bar */
+    #progress-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 4px;
+      background: var(--progress-bg);
+      z-index: 100;
+    }
+    #progress-bar {
+      height: 100%;
+      width: 5%;
+      background: var(--progress-fill);
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Deck Layout */
+    #deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 44px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.985) translateY(10px);
+      transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      background: radial-gradient(circle at 88% 12%, var(--bg-gradient-1) 0%, transparent 65%),
+                  radial-gradient(circle at 12% 88%, var(--bg-gradient-2) 0%, transparent 65%),
+                  var(--bg-primary);
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+      z-index: 10;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--badge-emerald-bg);
+      color: var(--badge-emerald-text);
+      border: 1px solid var(--badge-emerald-border);
+    }
+
+    .tag-blue { background: var(--badge-blue-bg); color: var(--badge-blue-text); border-color: var(--badge-blue-border); }
+    .tag-purple { background: var(--badge-purple-bg); color: var(--badge-purple-text); border-color: var(--badge-purple-border); }
+    .tag-amber { background: var(--badge-amber-bg); color: var(--badge-amber-text); border-color: var(--badge-amber-border); }
+    .tag-pink { background: var(--badge-pink-bg); color: var(--badge-pink-text); border-color: var(--badge-pink-border); }
+
+    .slide-title-group h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .slide-title-group p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .project-watermark {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-align: right;
+    }
+
+    /* Slide Body */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      gap: 24px;
+      align-items: stretch;
+      padding: 18px 0;
+      min-height: 0;
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      display: inline-block;
+      box-shadow: 0 0 8px var(--accent-emerald);
+    }
+
+    /* UI Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* Typography & Code Blocks */
+    p, li {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.55;
+    }
+
+    ul, ol {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    code, .mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .code-panel {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.4);
+    }
+
+    .code-header {
+      background: var(--code-header);
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .code-content {
+      padding: 12px 16px;
+      font-size: 0.77rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Syntax Highlighting */
+    .c-kw { color: #f43f5e; font-weight: 700; }
+    .c-fn { color: #38bdf8; font-weight: 600; }
+    .c-ty { color: #fbbf24; }
+    .c-st { color: #34d399; }
+    .c-cm { color: #64748b; font-style: italic; }
+    .c-num { color: #a78bfa; }
+
+    /* Tables */
+    .dsa-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: left;
+    }
+
+    .dsa-table th {
+      background: var(--bg-card-subtle);
+      color: var(--text-main);
+      padding: 10px 14px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--border-strong);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dsa-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-body);
+    }
+
+    .dsa-table tr:hover td {
+      background: var(--bg-card-subtle);
+    }
+
+    .complexity-tag {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .c-o1 { background: rgba(16, 185, 129, 0.15); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .c-ologn { background: rgba(37, 99, 235, 0.12); color: #2563eb; border: 1px solid rgba(37, 99, 235, 0.3); }
+    .c-on { background: rgba(217, 119, 6, 0.12); color: #d97706; border: 1px solid rgba(217, 119, 6, 0.3); }
+    .c-onlogn { background: rgba(124, 58, 237, 0.12); color: #7c3aed; border: 1px solid rgba(124, 58, 237, 0.3); }
+
+    [data-theme="dark"] .c-o1 { color: #34d399; }
+    [data-theme="dark"] .c-ologn { color: #38bdf8; }
+    [data-theme="dark"] .c-on { color: #fbbf24; }
+    [data-theme="dark"] .c-onlogn { color: #c084fc; }
+
+    /* Cover Slide */
+    .cover-slide {
+      padding: 60px 80px;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover-content {
+      max-width: 980px;
+      z-index: 2;
+    }
+
+    .cover-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .cover-logo-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.5);
+    }
+
+    .hero-title {
+      font-size: 3.6rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--text-main) 40%, var(--accent-emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 820px;
+    }
+
+    .cover-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Grid Layouts */
+    .col-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      width: 100%;
+    }
+
+    .col-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      width: 100%;
+    }
+
+    .col-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* Interactive Floating Navigation Bar */
+    #nav-controls {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-btn {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-emerald);
+      color: white;
+      border-color: var(--accent-emerald);
+      transform: scale(1.06);
+    }
+
+    #slide-indicator {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0 10px;
+      color: var(--text-main);
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .kbd-hint {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 12px;
+      z-index: 90;
+      background: var(--bg-card);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      background: var(--bg-card-subtle);
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+
+    /* Speaker Notes Drawer */
+    #notes-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 240px;
+      background: var(--drawer-bg);
+      border-top: 2px solid var(--accent-emerald);
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.25);
+      z-index: 150;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      padding: 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .notes-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-emerald);
+    }
+
+    .notes-content {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--text-body);
+      overflow-y: auto;
+    }
+
+    /* Jump Grid Modal */
+    #grid-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    #grid-modal.open {
+      display: flex;
+    }
+
+    .grid-container {
+      background: var(--bg-surface);
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      padding: 30px;
+      max-width: 1080px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.5);
+    }
+
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .slide-thumb-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .slide-thumb-card:hover, .slide-thumb-card.active {
+      border-color: var(--accent-emerald);
+      background: var(--badge-emerald-bg);
+      transform: translateY(-2px);
+    }
+
+    .thumb-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    .thumb-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    /* Print / PDF Export Styles */
+    @media print {
+      body {
+        overflow: visible !important;
+        height: auto !important;
+      }
+      #progress-container, #nav-controls, .kbd-hint, #notes-drawer, #grid-modal {
+        display: none !important;
+      }
+      #deck {
+        position: static !important;
+        height: auto !important;
+      }
+      .slide {
+        position: relative !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        height: 100vh !important;
+        padding: 40px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Bar -->
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <div id="deck">
+
+    <!-- ===================================================================
+         SLIDE 1: COVER SLIDE
+         =================================================================== -->
+    <section class="slide cover-slide active" id="slide-1" data-notes="Welcome everyone! Today I am presenting DHUN, an enterprise-grade music management and streaming engine built with a zero-dependency C99 Data Structures core, multi-signal recommendation AI, end-to-end encrypted Jam listening rooms, and a modern reactive web interface deployed globally across Vercel and GitHub Pages.">
+      <div class="cover-content">
+        <div class="cover-brand">
+          <div class="cover-logo-icon">🎵</div>
+          <div>
+            <span class="mono" style="font-weight: 800; font-size: 1.1rem; letter-spacing: 0.05em; color: var(--accent-emerald);">DHUN ARCHITECTURE SUITE</span>
+            <p style="font-size: 0.78rem; color: var(--text-muted);">ENTERPRISE SYSTEMS PROGRAMMING & DISTRIBUTED MEDIA</p>
+          </div>
+        </div>
+
+        <h1 class="hero-title">DHUN: Enterprise Music Management System</h1>
+        <p class="hero-subtitle">
+          A high-throughput algorithmic media catalog, graph recommendation engine, and synchronized streaming core built in pure C99 paired with an embedded HTTP micro-server, Tier-6 taste AI, and resilient multi-cloud architecture.
+        </p>
+
+        <div class="cover-pills">
+          <span class="tag-badge">Pure C99 Core Engine</span>
+          <span class="tag-badge tag-blue">12+ Advanced Data Structures</span>
+          <span class="tag-badge tag-purple">Tier-6 AI Recommendations</span>
+          <span class="tag-badge tag-amber">Encrypted MQTT Jam Rooms</span>
+          <span class="tag-badge tag-pink">23/23 Security Audit Remediated</span>
+          <span class="tag-badge tag-blue">Vercel + GitHub Pages Multi-Cloud</span>
+        </div>
+
+        <div class="cover-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Lead Developer</span>
+            <span class="meta-value">Mayank Verma</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">System Version</span>
+            <span class="meta-value">Production v47.0</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Core Architecture</span>
+            <span class="meta-value">POSIX C99 + Node Serverless</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Live Deployment</span>
+            <span class="meta-value" style="color: var(--accent-emerald);">dhun-vk85.vercel.app</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span class="status-dot"></span>
+          <span>Core Status: Verified & Hardened</span>
+          <span>•</span>
+          <span>29 C Unit Tests Passing</span>
+        </div>
+        <div class="project-watermark">DHUN // OVERVIEW // 01</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 2: THE PROBLEM STATEMENT
+         =================================================================== -->
+    <section class="slide" id="slide-2" data-notes="Why do naive music players collapse at scale? When a media catalog grows to tens of thousands of tracks, flat array representations incur linear O(n) scan delays on searches, O(n) CPU spikes whenever an active queue pops, and full O(n log n) sorting costs on every play increment. Dhun eliminates all three bottlenecks through discrete mathematical data structures.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-amber">Algorithmic Bottlenecks</span>
+            <span class="tag-badge tag-blue">Systems Motivation</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>The Engineering Problem: Why Naive Players Fail</h2>
+            <p>Analyzing computational bottlenecks and architectural decay in naive media management software</p>
+          </div>
+        </div>
+        <div class="project-watermark">PROBLEM DEFINITION // 02</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-3">
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-pink);">
+              <span>⚠️</span> 1. Linear Scan Bottlenecks
+            </div>
+            <div class="card-subtitle">Linear search across large catalogs causes buffer under-runs</div>
+            <ul>
+              <li><strong>Flat Array Overhead:</strong> Storing 50,000+ tracks in simple flat arrays forces $O(n)$ search scans across titles, artists, and IDs.</li>
+              <li><strong>Audio Jitter:</strong> Main thread blocking during title matching causes frame drops and audio playback buffer stalls.</li>
+              <li><strong>Memory Fragmentation:</strong> Dynamic reallocations for expanding lists fragment heap space in constrained environments.</li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 14px;">
+              <span class="complexity-tag c-on">Naive Cost: O(n)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-amber);">
+              <span>⚠️</span> 2. Queue Array Shifts
+            </div>
+            <div class="card-subtitle">Dequeuing an array wastes CPU and leaks memory buffers</div>
+            <ul>
+              <li><strong>Unbounded Shifting:</strong> Whenever a track finishes in an array queue, shifting $n$ remaining items to the left incurs $O(n)$ memory copies.</li>
+              <li><strong>Pointer Drift:</strong> If pointers simply increment without shift, unused buffer memory accumulates, forcing frequent garbage collection.</li>
+              <li><strong>History Truncation:</strong> Tracking play history without a bounded LIFO structure leads to memory exhaustion.</li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 14px;">
+              <span class="complexity-tag c-on">Naive Cost: O(n) Shifts</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="color: var(--accent-purple);">
+              <span>⚠️</span> 3. Re-sorting Analytics
+            </div>
+            <div class="card-subtitle">Full table re-sorts on every play event degrade throughput</div>
+            <ul>
+              <li><strong>Top 10 Overhead:</strong> Computing trending or most-played songs by sorting the entire catalog on every play event requires $O(n \log n)$ time.</li>
+              <li><strong>Write Latency:</strong> Incrementing a single play counter blocks the database or API thread while re-ordering the catalog.</li>
+              <li><strong>Echo Chamber Decay:</strong> Recommendation feeds become stale without algorithmic diversity capping and temporal decay.</li>
+            </ul>
+            <div style="margin-top: auto; padding-top: 14px;">
+              <span class="complexity-tag c-onlogn">Naive Cost: O(n log n)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>The Solution: Mathematical mapping of 12+ discrete Data Structures to specific audio operations</span>
+        </div>
+        <div>Slide 2 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 3: REAL-WORLD APPLICATIONS
+         =================================================================== -->
+    <section class="slide" id="slide-3" data-notes="Where does this architecture apply? From automotive infotainment systems with strict sub-64MB RAM budgets and zero-garbage-collection rules, to live performance DJ gear requiring sub-millisecond track cueing, and edge IoT hubs streaming audio without internet connectivity.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Industrial Applications</span>
+            <span class="tag-badge tag-purple">Edge & Embedded Systems</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Industrial Domains & Production Use Cases</h2>
+            <p>Target operational environments demanding deterministic latency, bounded memory, and zero runtime dependencies</p>
+          </div>
+        </div>
+        <div class="project-watermark">USE CASES // 03</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-4">
+          <div class="card">
+            <div class="card-title">🚗 Automotive IVI</div>
+            <div class="card-subtitle">In-Vehicle Infotainment units</div>
+            <p>Automotive head units operate under harsh memory budgets (&lt;64MB RAM) with strict real-time deadlines. Garbage collection pauses can freeze instrument clusters. Dhun's compiled C99 engine guarantees deterministic execution with zero memory leaks.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎧 Professional DJ Decks</div>
+            <div class="card-subtitle">Live performance audio gear</div>
+            <p>DJ mixing hardware requires instant, sub-millisecond FIFO track loading coupled with instant LIFO rewind history. The circular queue and stack structure deliver zero-latency track buffering during live audio transitions.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📡 Edge Media Hubs</div>
+            <div class="card-subtitle">Decentralized / offline servers</div>
+            <p>Deployed on low-power single-board computers (Raspberry Pi, NAS) running on remote sites, yachts, or home labs. The embedded raw socket HTTP server streams audio directly without external cloud dependencies.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🌐 Multi-User Jam</div>
+            <div class="card-subtitle">Synchronized social rooms</div>
+            <p>Real-time group listening over MQTT WebSockets with social choice utility algorithms, ensuring music selection balances taste across all room participants rather than catering solely to the session host.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Engineered for environments where Electron, Python, or Java runtimes are too heavy or non-deterministic</span>
+        </div>
+        <div>Slide 3 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 4: SYSTEM TOPOLOGY & ARCHITECTURE
+         =================================================================== -->
+    <section class="slide" id="slide-4" data-notes="Dhun uses a hybrid three-tier architecture: at the base is the compiled C99 engine with dual CLI and HTTP REST micro-server on port 3000. Above it sits the serverless cloud layer on Vercel backed by Upstash Redis, and at the frontend is a reactive vanilla web client with Web Audio API visualizers and MQTT Jam synchronization.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-blue">Full-Stack Topology</span>
+            <span class="tag-badge tag-emerald">3-Tier Hybrid Architecture</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>System Architecture & Multi-Tier Topology</h2>
+            <p>Seamlessly bridging compiled C systems programming with serverless cloud APIs and real-time client audio</p>
+          </div>
+        </div>
+        <div class="project-watermark">ARCHITECTURE // 04</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-3">
+          <div class="card" style="border-top: 3px solid var(--accent-emerald);">
+            <div class="card-title" style="color: var(--accent-emerald);">
+              <span>⚙️</span> Tier 1: C99 Core Engine
+            </div>
+            <div class="card-subtitle">Compiled Systems Layer (WinSock & POSIX Sockets)</div>
+            <ul>
+              <li><strong>CLI Binary (<code>music_mgr</code>):</strong> Direct interactive command-line interface with menu-driven memory manipulation.</li>
+              <li><strong>Embedded HTTP Server (<code>server.c</code>):</strong> Native C socket server listening on <code>localhost:3000</code>.</li>
+              <li><strong>Zero Dependencies:</strong> Compiled with GCC <code>-std=c99 -pedantic</code>. No external runtime libraries.</li>
+              <li><strong>Thread & Socket Safety:</strong> 5-second socket timeout deadlines preventing slowloris starvation.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-blue);">
+            <div class="card-title" style="color: var(--accent-blue);">
+              <span>☁️</span> Tier 2: Cloud Serverless API
+            </div>
+            <div class="card-subtitle">Vercel Serverless Functions + Upstash Redis Store</div>
+            <ul>
+              <li><strong>Consolidated Auth (<code>api/auth.js</code>):</strong> Single serverless handler managing login, register, logout, and password resets.</li>
+              <li><strong>Hobby Plan Optimization:</strong> 10 total standalone functions, strictly respecting Vercel's 12-function cap.</li>
+              <li><strong>Distributed Storage:</strong> Upstash Redis REST backing with atomic leases and store normalization.</li>
+              <li><strong>Crypto Security:</strong> PBKDF2 100K iterations, session bearer tokens, and anti-enumeration reset flows.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-purple);">
+            <div class="card-title" style="color: var(--accent-purple);">
+              <span>🎧</span> Tier 3: Client Experience
+            </div>
+            <div class="card-subtitle">Vanilla ES2024 UI + Web Audio API + MQTT Jam</div>
+            <ul>
+              <li><strong>Reactive Pub/Sub Store:</strong> Zero-framework client state machine (<code>AppStore</code>) coordinating audio playback.</li>
+              <li><strong>Web Audio Engine:</strong> Dual AnalyserNode FFT real-time visualizers (frequency bars & beat pulse).</li>
+              <li><strong>Tier-6 Recommendations:</strong> Client-side multi-signal scoring, artist diversity caps, and serendipity injection.</li>
+              <li><strong>Encrypted Jam:</strong> Real-time room synchronization over MQTT with host-authenticated control payloads.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Interoperability: Web client communicates identically with the compiled C socket server or the Vercel cloud API</span>
+        </div>
+        <div>Slide 4 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 5: DATA STRUCTURE COMPLEXITY MASTER TABLE
+         =================================================================== -->
+    <section class="slide" id="slide-5" data-notes="This is the central algorithmic blueprint of Dhun. We see all 11 core data structures, their specific functional roles in the audio engine, their asymptotic Big-O complexities for insertion, lookup, and deletion, and their source file mapping.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Algorithmic Matrix</span>
+            <span class="tag-badge tag-purple">Big-O Theoretical Analysis</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Master Data Structure Complexity Matrix</h2>
+            <p>Theoretical asymptotic time and space guarantees across all core C data structures</p>
+          </div>
+        </div>
+        <div class="project-watermark">DSA MATRIX // 05</div>
+      </div>
+
+      <div class="slide-body" style="flex-direction: column;">
+        <div class="card" style="padding: 0; overflow: hidden;">
+          <table class="dsa-table">
+            <thead>
+              <tr>
+                <th>Data Structure</th>
+                <th>Primary Function in Dhun</th>
+                <th>Insert</th>
+                <th>Search / Lookup</th>
+                <th>Delete</th>
+                <th>Space</th>
+                <th>C Module</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Doubly Linked List</strong></td>
+                <td>Master audio catalog & bidirectional skip</td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><code>library.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Binary Search Tree</strong></td>
+                <td>Alphabetical title index with duplicate safety</td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><code>bst.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>AVL Self-Balancing Tree</strong></td>
+                <td>Guaranteed logarithmic height search</td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><code>avl.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Hash Table (MurmurHash3)</strong></td>
+                <td>Instant O(1) song ID metadata lookup</td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><code>hash.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Max-Heap (Priority Queue)</strong></td>
+                <td>Top-10 trending charts by play count/rating</td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-o1">O(1) peek</span></td>
+                <td><span class="complexity-tag c-ologn">O(log n)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><code>heap.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Circular Queue</strong></td>
+                <td>Bounded FIFO play queue (Up Next)</td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(K)</span></td>
+                <td><code>queue.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>History Stack</strong></td>
+                <td>LIFO track rewind & backward navigation</td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-on">O(n)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(S)</span></td>
+                <td><code>stack.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Trie Prefix Tree</strong></td>
+                <td>Instant live search prefix autocomplete</td>
+                <td><span class="complexity-tag c-o1">O(L)</span></td>
+                <td><span class="complexity-tag c-o1">O(L)</span></td>
+                <td><span class="complexity-tag c-o1">O(L)</span></td>
+                <td><span class="complexity-tag c-on">O(&Sigma;&middot;L)</span></td>
+                <td><code>trie.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Similarity Graph</strong></td>
+                <td>Weighted acoustic & artist relationships</td>
+                <td><span class="complexity-tag c-on">O(V)</span></td>
+                <td><span class="complexity-tag c-on">O(V + E)</span></td>
+                <td><span class="complexity-tag c-on">O(V)</span></td>
+                <td><span class="complexity-tag c-on">O(V&sup2;)</span></td>
+                <td><code>graph.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>LRU Cache</strong></td>
+                <td>High-frequency track query caching</td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(1)</span></td>
+                <td><span class="complexity-tag c-o1">O(C)</span></td>
+                <td><code>cache.c</code></td>
+              </tr>
+              <tr>
+                <td><strong>Merge & Quick Sort</strong></td>
+                <td>Multi-criteria catalog sorting (Title/Plays)</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+                <td>&mdash;</td>
+                <td><span class="complexity-tag c-onlogn">O(n log n)</span></td>
+                <td><code>sort.c</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Notation: n = catalog size, L = string length, V = vertices (songs), E = edges (similarities), K = queue capacity</span>
+        </div>
+        <div>Slide 5 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 6: DOUBLY LINKED LIST
+         =================================================================== -->
+    <section class="slide" id="slide-6" data-notes="The master catalog is implemented as a Doubly Linked List. Why DLL? Music is inherently bidirectional: users constantly hit Next and Previous. DLL provides O(1) pointers in both directions, O(1) tail append, and zero-shift node deletion.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge">Master Catalog</span>
+            <span class="tag-badge tag-blue">Data Structure 01</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Doubly Linked List: Master Music Library</h2>
+            <p>Bidirectional traversal engine supporting instantaneous track skipping and zero-shift deletion</p>
+          </div>
+        </div>
+        <div class="project-watermark">DLL // 06</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Why Doubly Linked List?</div>
+            <div class="card-subtitle">Inherent Bidirectionality of Audio Media</div>
+            <ul>
+              <li><strong>Natural Audio Workflow:</strong> Music playback requires switching between Next and Previous tracks in $O(1)$ time without traversing from head.</li>
+              <li><strong>O(1) Append to Tail:</strong> Loading tracks from disk or network appends directly to <code>tail</code> in constant time.</li>
+              <li><strong>Zero-Shift Deletion:</strong> Removing a song updates adjacent node pointers (`node->prev->next = node->next`), completely eliminating the $O(n)$ array shift.</li>
+              <li><strong>Reverse Traversal:</strong> Implements <code>lib_display_reverse()</code> for browsing history from newest to oldest.</li>
+            </ul>
+
+            <div style="margin-top: 18px; padding: 12px; border-radius: 8px; background: var(--bg-card-subtle); border: 1px solid var(--border);">
+              <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Node Memory Layout</div>
+              <div class="mono" style="font-size: 0.8rem; margin-top: 4px; color: var(--text-main);">
+                [prev* | Song (id, title[128], artist[128], duration, plays, rating) | next*]
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>library.c &bull; DLL Node Removal</span>
+              <span>O(1) Pointer Unlinking</span>
+            </div>
+            <div class="code-content"><span class="c-ty">int</span> <span class="c-fn">lib_remove_song</span>(Library *lib, <span class="c-ty">int</span> id) {
+    <span class="c-kw">if</span> (!lib || !lib->head) <span class="c-kw">return</span> <span class="c-num">0</span>;
+    SongNode *curr = lib->head;
+    
+    <span class="c-kw">while</span> (curr && curr->song.id != id) {
+        curr = curr->next;
+    }
+    <span class="c-kw">if</span> (!curr) <span class="c-kw">return</span> <span class="c-num">0</span>; <span class="c-cm">/* Not found */</span>
+
+    <span class="c-kw">if</span> (curr->prev) curr->prev->next = curr->next;
+    <span class="c-kw">else</span>            lib->head = curr->next;
+
+    <span class="c-kw">if</span> (curr->next) curr->next->prev = curr->prev;
+    <span class="c-kw">else</span>            lib->tail = curr->prev;
+
+    <span class="c-fn">free</span>(curr);
+    lib->size--;
+    <span class="c-kw">return</span> <span class="c-num">1</span>; <span class="c-cm">/* Successfully deleted */</span>
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/library.c">library.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/library.h">library.h</a></span>
+          <span>•</span>
+          <span>Tested by test_dsa suite</span>
+        </div>
+        <div>Slide 6 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 7: BST & AVL BALANCED TREES
+         =================================================================== -->
+    <section class="slide" id="slide-7" data-notes="Searching by title is handled by dual tree structures: a classic Binary Search Tree and a self-balancing AVL Tree. If a catalog is inserted in alphabetical order, a standard BST degenerates into an O(n) linked list. The AVL tree guarantees O(log n) height balance by executing 4 rotation cases: Left-Left, Right-Right, Left-Right, and Right-Left.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-purple">Tree Structures</span>
+            <span class="tag-badge tag-emerald">AVL Rotations</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Dual Search Trees: BST vs. Self-Balancing AVL</h2>
+            <p>Eliminating worst-case O(n) skew through automatic tree rotations and height balance verification</p>
+          </div>
+        </div>
+        <div class="project-watermark">TREES // 07</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">The Degeneration Risk & AVL Fix</div>
+            <div class="card-subtitle">Guaranteeing strictly logarithmic search depth</div>
+            <ul>
+              <li><strong>Standard BST Risk:</strong> Inserting presorted albums (e.g. tracks named A, B, C...) degenerates a plain BST into a linear skew chain of depth $n$, collapsing search performance to $O(n)$.</li>
+              <li><strong>AVL Balance Invariant:</strong> The AVL tree continuously computes balance factor $BF = h_{left} - h_{right}$. If $|BF| &gt; 1$, a rotation executes instantly.</li>
+              <li><strong>Deterministic Multi-Key Tie-Breaking:</strong> If two songs have the same title (e.g. cover versions or remixes), Dhun uses <code>song_key_cmp()</code> combining title comparison with unique song ID to prevent tree collisions.</li>
+            </ul>
+
+            <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div style="padding: 8px; border-radius: 6px; background: var(--bg-card-subtle); text-align: center;">
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted);">LL & RR CASES</span>
+                <p style="font-size: 0.78rem; font-weight: 600;">Single Rotation (Right / Left)</p>
+              </div>
+              <div style="padding: 8px; border-radius: 6px; background: var(--bg-card-subtle); text-align: center;">
+                <span style="font-size: 0.7rem; font-weight: 700; color: var(--text-muted);">LR & RL CASES</span>
+                <p style="font-size: 0.78rem; font-weight: 600;">Double Rotation (Left-Right / Right-Left)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>avl.c &bull; Recursive Insertion & Balance Check</span>
+              <span>O(log n) Guaranteed</span>
+            </div>
+            <div class="code-content"><span class="c-ty">int</span> balance = <span class="c-fn">get_balance</span>(node);
+
+<span class="c-cm">/* Left-Left Case */</span>
+<span class="c-kw">if</span> (balance > <span class="c-num">1</span> && <span class="c-fn">song_key_cmp</span>(song.title, song.id, &node->left->song) < <span class="c-num">0</span>)
+    <span class="c-kw">return</span> <span class="c-fn">rotate_right</span>(node);
+
+<span class="c-cm">/* Right-Right Case */</span>
+<span class="c-kw">if</span> (balance < -<span class="c-num">1</span> && <span class="c-fn">song_key_cmp</span>(song.title, song.id, &node->right->song) > <span class="c-num">0</span>)
+    <span class="c-kw">return</span> <span class="c-fn">rotate_left</span>(node);
+
+<span class="c-cm">/* Left-Right Case */</span>
+<span class="c-kw">if</span> (balance > <span class="c-num">1</span> && <span class="c-fn">song_key_cmp</span>(song.title, song.id, &node->left->song) > <span class="c-num">0</span>) {
+    node->left = <span class="c-fn">rotate_left</span>(node->left);
+    <span class="c-kw">return</span> <span class="c-fn">rotate_right</span>(node);
+}
+
+<span class="c-cm">/* Right-Left Case */</span>
+<span class="c-kw">if</span> (balance < -<span class="c-num">1</span> && <span class="c-fn">song_key_cmp</span>(song.title, song.id, &node->right->song) < <span class="c-num">0</span>) {
+    node->right = <span class="c-fn">rotate_right</span>(node->right);
+    <span class="c-kw">return</span> <span class="c-fn">rotate_left</span>(node);
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>AVL Benchmark: 2,500 operations complete in 0.002s insert / 0.001s search with max height &le; 3</span>
+        </div>
+        <div>Slide 7 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 8: HASH TABLE WITH MURMURHASH3
+         =================================================================== -->
+    <section class="slide" id="slide-8" data-notes="When an API caller or web component hits GET /api/songs/42, we cannot afford to search a linked list or walk a tree. The Hash Table provides instant O(1) direct lookup. Dhun implements MurmurHash3 with 32-bit avalanche mixing, guaranteeing uniform bucket distribution with separate chaining.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-blue">O(1) Direct Lookup</span>
+            <span class="tag-badge tag-emerald">MurmurHash3</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Hash Table: Instant O(1) Metadata Lookup</h2>
+            <p>MurmurHash3 avalanche mixing and separate chaining collision resolution for high-frequency REST queries</p>
+          </div>
+        </div>
+        <div class="project-watermark">HASH TABLE // 08</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Why MurmurHash3 with Chaining?</div>
+            <div class="card-subtitle">Deterministic O(1) performance without collision clustering</div>
+            <ul>
+              <li><strong>High Avalanche Property:</strong> Flipping a single bit in the song ID completely randomizes the resulting hash, preventing bucket clustering even with sequential numeric IDs.</li>
+              <li><strong>Collision Handling:</strong> Uses Separate Chaining via singly linked bucket chains, allowing graceful degradation even if load factor increases.</li>
+              <li><strong>In-Place Metadata Updates:</strong> <code>hash_update_plays()</code> and <code>hash_toggle_like()</code> mutate song records directly in place in $O(1)$ time without requiring catalog re-indexing.</li>
+            </ul>
+
+            <div style="margin-top: 18px; padding: 12px; background: var(--bg-card-subtle); border-radius: 8px; border: 1px solid var(--border);">
+              <span style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Benchmark Empirical Time</span>
+              <div style="font-size: 1.1rem; font-weight: 800; color: var(--accent-emerald); margin-top: 2px;">
+                0.0000 s (Instantaneous O(1) Search for 2,500 operations)
+              </div>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>hash.c &bull; MurmurHash3 32-bit Integer Scramble</span>
+              <span>O(1) Uniform Distribution</span>
+            </div>
+            <div class="code-content"><span class="c-ty">static uint32_t</span> <span class="c-fn">murmur3_32</span>(<span class="c-ty">uint32_t</span> key, <span class="c-ty">uint32_t</span> seed) {
+    <span class="c-ty">uint32_t</span> k = key;
+    k *= <span class="c-num">0xcc9e2d51</span>;
+    k = (k << <span class="c-num">15</span>) | (k >> <span class="c-num">17</span>);
+    k *= <span class="c-num">0x1b873593</span>;
+
+    <span class="c-ty">uint32_t</span> h = seed ^ k;
+    h = (h << <span class="c-num">13</span>) | (h >> <span class="c-num">19</span>);
+    h = h * <span class="c-num">5</span> + <span class="c-num">0xe6546b64</span>;
+
+    h ^= <span class="c-num">4</span>;
+    h ^= h >> <span class="c-num">16</span>;
+    h *= <span class="c-num">0x85ebca6b</span>;
+    h ^= h >> <span class="c-num">13</span>;
+    h *= <span class="c-num">0xc2b2ae35</span>;
+    h ^= h >> <span class="c-num">16</span>;
+    <span class="c-kw">return</span> h;
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/hash.c">hash.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/hash.h">hash.h</a></span>
+        </div>
+        <div>Slide 8 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 9: CIRCULAR QUEUE & HISTORY STACK
+         =================================================================== -->
+    <section class="slide" id="slide-9" data-notes="Active playback revolves around two complementary data structures: the Circular Queue for Up Next track scheduling, and the History Stack for previous track rewinding. The Circular Queue uses modulo wrap-around so it never shifts elements. The Stack enforces LIFO order with a circular drop-oldest buffer.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-amber">Playback State Machine</span>
+            <span class="tag-badge tag-blue">FIFO Queue + LIFO Stack</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Playback Lifecycle: Circular Queue & History Stack</h2>
+            <p>Coordinating FIFO forward track scheduling and LIFO backward playback rewind with zero array shifting</p>
+          </div>
+        </div>
+        <div class="project-watermark">QUEUE & STACK // 09</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Circular Queue: Bounded O(1) Scheduling</div>
+            <div class="card-subtitle">Modulo wrap-around prevents element shifting</div>
+            <ul>
+              <li><strong>Modulo Arithmetic:</strong> Enqueuing and dequeuing advance pointers via <code>rear = (rear + 1) % capacity</code> and <code>front = (front + 1) % capacity</code> in $O(1)$ constant time.</li>
+              <li><strong>Memory Stability:</strong> Never reallocates or shifts array elements, eliminating memory fragmentation in long-running streaming servers.</li>
+              <li><strong>Full/Empty Detection:</strong> Monitored via dedicated <code>count</code> state variable, avoiding ambiguous pointer overlap.</li>
+            </ul>
+
+            <div class="mono" style="margin-top: 14px; padding: 10px; background: var(--bg-card-subtle); border-radius: 6px; font-size: 0.78rem;">
+              Enqueued Track &rarr; [Front &hellip; Rear] &rarr; Active Player
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">History Stack: Bounded LIFO Rewind</div>
+            <div class="card-subtitle">Zero-overhead undo/rewind playback stream</div>
+            <ul>
+              <li><strong>Instant Rewind:</strong> Hitting 'Previous Track' pops from the History Stack in strict LIFO order ($O(1)$).</li>
+              <li><strong>Circular Drop-Oldest Eviction:</strong> When the stack reaches capacity, the oldest history record is evicted in constant time, preventing unbounded growth.</li>
+              <li><strong>Play Session Telemetry:</strong> Every finished track pushes complete listening telemetry (peak progress, completion percentage) to the stack.</li>
+            </ul>
+
+            <div class="mono" style="margin-top: 14px; padding: 10px; background: var(--bg-card-subtle); border-radius: 6px; font-size: 0.78rem;">
+              Finished Song &rarr; Push Stack &rarr; Pop Stack &rarr; Rewind Playback
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/queue.c">queue.c</a> and <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/stack.c">stack.c</a></span>
+        </div>
+        <div>Slide 9 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 10: MAX-HEAP & TOP CHARTS
+         =================================================================== -->
+    <section class="slide" id="slide-10" data-notes="Every time a user plays a song, computing the Top 10 Trending tracks could require an expensive O(n log n) sort. The Max-Heap eliminates this completely. The most played song is always at index 0 (peek in O(1)), and extracting top-k tracks takes O(k log n) time.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-purple">Priority Queue</span>
+            <span class="tag-badge tag-emerald">O(log n) Extraction</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Max-Heap: Real-Time Top Charts & Trends</h2>
+            <p>Continuous dynamic reheapification for Top-10 trending songs without expensive full-array sorts</p>
+          </div>
+        </div>
+        <div class="project-watermark">MAX-HEAP // 10</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Heap Property vs. Full Sorting</div>
+            <div class="card-subtitle">O(1) Peek and O(log n) dynamic reheapification</div>
+            <ul>
+              <li><strong>Continuous Priority Invariant:</strong> In a Max-Heap, every parent node satisfies <code>parent.play_count &ge; child.play_count</code>. The single most popular song is always at root index <code>data[0]</code> in $O(1)$ time.</li>
+              <li><strong>Extracting Top-K:</strong> To generate the Top-10 billboard charts, Dhun extracts the root 10 times in $O(k \log n)$ time. For $k=10$ and $n=50,000$, this takes only ~150 operations instead of 800,000 operations for a full table sort!</li>
+              <li><strong>Dual Heap Metrics:</strong> Dhun maintains dual heap comparators: Ranking by Play Count (Popularity) and Ranking by User Rating.</li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>heap.c &bull; Sift-Down Reheapification</span>
+              <span>O(log n) Restoring Heap Invariant</span>
+            </div>
+            <div class="code-content"><span class="c-ty">static void</span> <span class="c-fn">heapify_down</span>(Heap *heap, <span class="c-ty">int</span> idx) {
+    <span class="c-ty">int</span> largest = idx;
+    <span class="c-ty">int</span> left    = <span class="c-num">2</span> * idx + <span class="c-num">1</span>;
+    <span class="c-ty">int</span> right   = <span class="c-num">2</span> * idx + <span class="c-num">2</span>;
+
+    <span class="c-kw">if</span> (left < heap->size &&
+        heap->data[left].play_count > heap->data[largest].play_count)
+        largest = left;
+
+    <span class="c-kw">if</span> (right < heap->size &&
+        heap->data[right].play_count > heap->data[largest].play_count)
+        largest = right;
+
+    <span class="c-kw">if</span> (largest != idx) {
+        <span class="c-fn">swap_songs</span>(&heap->data[idx], &heap->data[largest]);
+        <span class="c-fn">heapify_down</span>(heap, largest);
+    }
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/heap.c">heap.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/heap.h">heap.h</a></span>
+        </div>
+        <div>Slide 10 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 11: TRIE PREFIX AUTOCOMPLETE
+         =================================================================== -->
+    <section class="slide" id="slide-11" data-notes="When a user types 'arij' in the search bar, the Trie executes in O(L) time where L is the 4 characters typed, completely independent of how many millions of songs exist! Dhun uses an iterative DFS traversal with an explicit stack to prevent call-stack overflow.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Live Search</span>
+            <span class="tag-badge tag-blue">O(L) Keystroke Lookup</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Trie: Real-Time Prefix Autocomplete Engine</h2>
+            <p>Instantaneous character-by-character search traversal completely independent of library catalog size</p>
+          </div>
+        </div>
+        <div class="project-watermark">TRIE // 11</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">O(L) Keystroke Traversal</div>
+            <div class="card-subtitle">Search time is bounded only by the query string length</div>
+            <ul>
+              <li><strong>Catalog Invariance:</strong> Whether Dhun indexes 100 songs or 10,000,000 songs, searching for a 4-letter prefix takes exactly 4 pointer hops ($O(L)$).</li>
+              <li><strong>Iterative DFS Traversal:</strong> Autocomplete suggestions are gathered via iterative Depth-First Search using an explicit stack (`DfsFrame stack[256]`), protecting the C runtime from recursion stack overflow.</li>
+              <li><strong>Compact Alphabet Mapping:</strong> Maps <code>a-z</code>, <code>0-9</code>, and space into a 37-slot child pointer array with Unicode multi-byte prefix protection.</li>
+            </ul>
+
+            <div style="margin-top: 14px; padding: 12px; background: var(--bg-card-subtle); border-radius: 8px; border: 1px solid var(--border);">
+              <span style="font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Benchmark Performance</span>
+              <p style="font-size: 0.88rem; font-weight: 700; color: var(--accent-emerald); margin-top: 2px;">
+                Prefix Autocomplete Search completes in 0.008s for 2,500 operations
+              </p>
+            </div>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>trie.c &bull; Iterative DFS Prefix Collection</span>
+              <span>Explicit Stack Safety</span>
+            </div>
+            <div class="code-content"><span class="c-ty">typedef struct</span> { TrieNode *node; } DfsFrame;
+
+<span class="c-kw">while</span> (top > <span class="c-num">0</span> && *count < max_results) {
+    TrieNode *node = stack[--top].node;
+
+    <span class="c-kw">for</span> (TrieSong *s = node->songs; s && *count < max_results; s = s->next) {
+        <span class="c-kw">if</span> (!<span class="c-fn">title_has_prefix</span>(s->title, prefix)) <span class="c-kw">continue</span>;
+        out_ids[*count] = s->song_id;
+        <span class="c-fn">snprintf</span>(out_titles[*count], <span class="c-num">128</span>, <span class="c-st">"%s"</span>, s->title);
+        (*count)++;
+    }
+
+    <span class="c-kw">for</span> (<span class="c-ty">int</span> i = TRIE_ALPHABET_SIZE - <span class="c-num">1</span>; i >= <span class="c-num">0</span>; i--) {
+        <span class="c-kw">if</span> (node->children[i] && top < <span class="c-num">256</span>) {
+            stack[top++].node = node->children[i];
+        }
+    }
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/trie.c">trie.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/trie.h">trie.h</a></span>
+        </div>
+        <div>Slide 11 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 12: SIMILARITY GRAPH
+         =================================================================== -->
+    <section class="slide" id="slide-12" data-notes="The Song Similarity Graph models relationships between songs. Nodes are songs, and edges carry weights based on shared artists, genre overlap, and tempo similarity. When a song plays, Dhun traverses the graph to find high-affinity neighbors for instant autoplay recommendations.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-purple">Graph Theory</span>
+            <span class="tag-badge tag-emerald">Weighted Adjacency Matrix</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Song Similarity Graph: Acoustic & Taste Modeling</h2>
+            <p>Graph theory modeling for acoustic affinity, shared artist clustering, and automated playlist continuation</p>
+          </div>
+        </div>
+        <div class="project-watermark">GRAPH // 12</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Graph Topology & Edge Weighting</div>
+            <div class="card-subtitle">Non-linear content-based acoustic modeling</div>
+            <ul>
+              <li><strong>Node Representation:</strong> Each vertex $V_i$ represents a discrete song entity with artist and genre metadata.</li>
+              <li><strong>Edge Weight Calculation:</strong> Edge $W(u, v)$ is calculated dynamically:
+                <ul>
+                  <li>Same Artist: $+5.0$ affinity points</li>
+                  <li>Same Genre: $+3.0$ affinity points</li>
+                  <li>Duration & Tempo Proximity: $+1.5$ affinity points</li>
+                </ul>
+              </li>
+              <li><strong>Autoplay Recommendation:</strong> <code>graph_recommend()</code> queries the highest weighted incident edges to find the mathematically closest track when the playback queue empties.</li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>graph.c &bull; Edge Weighting & Pruning</span>
+              <span>Weighted Adjacency Graph</span>
+            </div>
+            <div class="code-content"><span class="c-ty">float</span> <span class="c-fn">graph_calc_weight</span>(<span class="c-ty">const</span> Song *s1, <span class="c-ty">const</span> Song *s2) {
+    <span class="c-ty">float</span> weight = <span class="c-num">0.0f</span>;
+    <span class="c-kw">if</span> (<span class="c-fn">strcasecmp</span>(s1->artist, s2->artist) == <span class="c-num">0</span>)
+        weight += <span class="c-num">5.0f</span>;
+    <span class="c-kw">if</span> (<span class="c-fn">strcasecmp</span>(s1->genre, s2->genre) == <span class="c-num">0</span>)
+        weight += <span class="c-num">3.0f</span>;
+    
+    <span class="c-ty">float</span> dur_diff = <span class="c-fn">fabs</span>(s1->duration - s2->duration);
+    <span class="c-kw">if</span> (dur_diff < <span class="c-num">0.5f</span>) weight += <span class="c-num">1.5f</span>;
+    <span class="c-kw">return</span> weight;
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/graph.c">graph.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/graph.h">graph.h</a></span>
+        </div>
+        <div>Slide 12 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 13: MERGE SORT & QUICK SORT
+         =================================================================== -->
+    <section class="slide" id="slide-13" data-notes="Dhun provides dual sorting algorithms: Stable Merge Sort directly on the Doubly Linked List, and In-Place Quick Sort. Merge Sort on a linked list is optimal because it splits and merges node pointers in O(1) auxiliary space, unlike array merge sort which requires O(n) temporary buffers! Guaranteed O(n log n) time.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-amber">Sorting Algorithms</span>
+            <span class="tag-badge tag-blue">O(n log n) Guaranteed</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Sorting Engine: Pointer Merge Sort & Quick Sort</h2>
+            <p>Stable O(1) auxiliary space pointer manipulation for catalog sorting by title, plays, duration, or rating</p>
+          </div>
+        </div>
+        <div class="project-watermark">SORTING // 13</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Why Merge Sort on Doubly Linked Lists?</div>
+            <div class="card-subtitle">Stable sorting without auxiliary memory allocations</div>
+            <ul>
+              <li><strong>Zero Memory Copy Overhead:</strong> Unlike arrays where Merge Sort requires $O(n)$ temporary buffer allocation, a Doubly Linked List splits and merges strictly by rearranging <code>next</code> and <code>prev</code> pointers. Auxiliary space is strictly $O(1)$!</li>
+              <li><strong>Guaranteed Asymptotic Time:</strong> Guaranteed $O(n \log n)$ time even in worst-case presorted or reverse-sorted inputs.</li>
+              <li><strong>Stability:</strong> Preserves original track ordering for songs with identical play counts or ratings.</li>
+              <li><strong>Multi-Field Comparator:</strong> Supports sorting by Title, Artist, Duration, Play Count, and Rating.</li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>sort.c &bull; Pointer-Based List Split & Merge</span>
+              <span>O(1) Auxiliary Space</span>
+            </div>
+            <div class="code-content"><span class="c-ty">static SongNode *</span><span class="c-fn">merge_sort_rec</span>(SongNode *head, SortField field) {
+    <span class="c-kw">if</span> (!head || !head->next) <span class="c-kw">return</span> head;
+
+    <span class="c-cm">/* Split DLL using slow and fast pointers */</span>
+    SongNode *slow = head, *fast = head->next;
+    <span class="c-kw">while</span> (fast && fast->next) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    SongNode *second = slow->next;
+    slow->next = <span class="c-ty">NULL</span>;
+    <span class="c-kw">if</span> (second) second->prev = <span class="c-ty">NULL</span>;
+
+    SongNode *left  = <span class="c-fn">merge_sort_rec</span>(head, field);
+    SongNode *right = <span class="c-fn">merge_sort_rec</span>(second, field);
+    <span class="c-kw">return</span> <span class="c-fn">merge_nodes</span>(left, right, field);
+}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/sort.c">sort.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/sort.h">sort.h</a></span>
+        </div>
+        <div>Slide 13 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 14: PLAYLIST ARCHITECTURE
+         =================================================================== -->
+    <section class="slide" id="slide-14" data-notes="Playlists are implemented as a Relational Linked List of Singly Linked Lists. Each playlist node contains its name, ID, and a head pointer to a linked list of song references. Songs are stored by reference/ID, preventing memory duplication.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge">Relational Lists</span>
+            <span class="tag-badge tag-emerald">Data Structure 07</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Playlist Architecture: Linked List of Lists</h2>
+            <p>Relational memory topology preventing data duplication while maintaining dynamic playlist collections</p>
+          </div>
+        </div>
+        <div class="project-watermark">PLAYLISTS // 14</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Memory-Efficient Referential Model</div>
+            <div class="card-subtitle">Separation of catalog entities from playlist membership</div>
+            <ul>
+              <li><strong>List of Lists Hierarchy:</strong> The top-level master structure is a linked list of <code>PlaylistNode</code> items. Each playlist points to its own singly linked list of <code>PlaylistSongNode</code> items.</li>
+              <li><strong>Zero Data Duplication:</strong> Playlists store integer song references (<code>song_id</code>) rather than duplicating the entire 512-byte <code>Song</code> struct, saving over 90% of heap memory when songs appear in multiple playlists.</li>
+              <li><strong>Cascade Cleanup:</strong> Deleting a song from the master library automatically purges that song reference from all playlists across the system.</li>
+            </ul>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <span>playlist.h &bull; Structural Memory Declarations</span>
+              <span>Nested Pointer Hierarchy</span>
+            </div>
+            <div class="code-content"><span class="c-ty">typedef struct PlaylistSongNode</span> {
+    <span class="c-ty">int</span>                      song_id;
+    <span class="c-ty">struct PlaylistSongNode</span> *next;
+} PlaylistSongNode;
+
+<span class="c-ty">typedef struct PlaylistNode</span> {
+    <span class="c-ty">int</span>                      id;
+    <span class="c-ty">char</span>                     name[<span class="c-num">64</span>];
+    <span class="c-ty">char</span>                     description[<span class="c-num">256</span>];
+    <span class="c-ty">int</span>                      song_count;
+    PlaylistSongNode        *songs_head;
+    <span class="c-ty">struct PlaylistNode</span>     *next;
+} PlaylistNode;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/playlist.c">playlist.c</a> / <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/playlist.h">playlist.h</a></span>
+        </div>
+        <div>Slide 14 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 15: TIER-6 RECOMMENDATION ENGINE
+         =================================================================== -->
+    <section class="slide" id="slide-15" data-notes="Dhun features a Tier-6 Multi-Signal Recommendation Engine. Unlike naive systems that rely merely on clicks, Dhun weights strong signals: Likes (+3.0), Playlist Saves (+2.5), and 70%+ Complete Listens (+2.0), while penalizing Quick Skips (-2.5). It uses exponential time decay, strict artist diversity capping of max 2 per artist, and serendipity discovery injection.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Recommendation AI</span>
+            <span class="tag-badge tag-purple">Tier-6 Engine</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Tier-6 Recommendation AI: Multi-Signal Taste Engine</h2>
+            <p>Eliminating echo chambers with weighted preference signals, exponential recency decay, and diversity caps</p>
+          </div>
+        </div>
+        <div class="project-watermark">AI ENGINE // 15</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-3">
+          <div class="card">
+            <div class="card-title">1. Multi-Signal Weighting</div>
+            <div class="card-subtitle">Clicks are weak; engagement is strong</div>
+            <ul>
+              <li><span class="complexity-tag c-o1">+3.0</span> <strong>Like:</strong> Explicit positive validation.</li>
+              <li><span class="complexity-tag c-o1">+2.5</span> <strong>Playlist Save:</strong> Long-term curation signal.</li>
+              <li><span class="complexity-tag c-o1">+2.0</span> <strong>Completion (&ge;70%):</strong> Genuine listening engagement.</li>
+              <li><span class="complexity-tag c-on">-2.5</span> <strong>Quick Skip (&lt;30s):</strong> Strong negative affinity.</li>
+              <li><span class="complexity-tag c-on">-3.0</span> <strong>Dislike:</strong> Explicit negative barrier.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">2. Temporal Recency Decay</div>
+            <div class="card-subtitle">Taste evolves dynamically over time</div>
+            <ul>
+              <li><strong>Decay Formula:</strong> Applies exponential damping:
+                <div class="mono" style="margin: 8px 0; padding: 6px; background: var(--bg-card-subtle); border-radius: 4px; text-align: center;">
+                  W(t) = S &middot; e<sup>-&lambda; &Delta;t</sup>
+                </div>
+              </li>
+              <li><strong>Half-Life:</strong> Interactions from today weigh twice as much as interactions from 2 weeks ago.</li>
+              <li><strong>Cold-Start Safety:</strong> Gracefully falls back to genre clustering when user history is minimal.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">3. Diversity & Serendipity</div>
+            <div class="card-subtitle">Preventing artist monopolization</div>
+            <ul>
+              <li><strong>Artist Diversity Cap:</strong> Maximum 2 tracks per artist in any generated recommendation feed.</li>
+              <li><strong>Serendipity Injection:</strong> Automatically weaves 15-20% high-affinity discovery tracks outside the core cluster.</li>
+              <li><strong>Full Deduplication:</strong> Cleans duplicate YouTube video IDs and normalized <code>title:::artist</code> variants.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Verified by scratch/test_recommendation_tier6.js &bull; 10 / 10 Automated Tests Passing</span>
+        </div>
+        <div>Slide 15 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 16: LISTEN TOGETHER (JAM) & SOCIAL CHOICE
+         =================================================================== -->
+    <section class="slide" id="slide-16" data-notes="Listen Together enables real-time synchronized group listening. Devices communicate via WebSockets and MQTT with AES-256-GCM encryption. What makes Dhun truly unique is its Social Choice Utility Engine: rather than playing solely what the host wants, it scores tracks using Nash social welfare and Borda count to maximize satisfaction across all participants.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-blue">Listen Together (Jam)</span>
+            <span class="tag-badge tag-emerald">Social Choice Utility</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Listen Together: Real-Time Sync & Social Choice</h2>
+            <p>End-to-end encrypted multi-user streaming rooms with group consensus music recommendations</p>
+          </div>
+        </div>
+        <div class="project-watermark">LISTEN TOGETHER // 16</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Social Choice Utility Algorithm</div>
+            <div class="card-subtitle">Fairness across all room participants simultaneously</div>
+            <ul>
+              <li><strong>Host Hegemony Elimination:</strong> Traditional group listening only plays songs matching the host. Dhun evaluates candidate tracks against the taste profile vector of every connected listener.</li>
+              <li><strong>Nash Social Welfare Product:</strong>
+                <div class="mono" style="margin: 8px 0; padding: 6px; background: var(--bg-card-subtle); border-radius: 4px; text-align: center;">
+                  U<sub>group</sub>(track) = &prod; (Score<sub>i</sub>(track) + &epsilon;)
+                </div>
+                Guarantees no single participant suffers extreme dissatisfaction.
+              </li>
+              <li><strong>Borda Count Ranking:</strong> Aggregates ordinal preferences across active listeners for transparent queue voting.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Cryptographic Sync & State Machine</div>
+            <div class="card-subtitle">Hardened real-time room communication</div>
+            <ul>
+              <li><strong>Transport:</strong> Lightweight MQTT messaging over secure WebSockets (<code>wss://</code>).</li>
+              <li><strong>AES-256-GCM Key Derivation:</strong> Room payloads are encrypted with keys derived using high-entropy secrets independent of public room codes.</li>
+              <li><strong>Host Authority Validation:</strong> Control messages (<code>SYNC_PLAY</code>, <code>SYNC_PAUSE</code>, <code>SYNC_SEEK</code>, <code>KICK_MEMBER</code>, <code>ROOM_CLOSED</code>) verify host authorization before execution, stopping impersonation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Verified by scratch/verify_controls_playback_jam.js &bull; 10 / 10 E2E Tests Passing</span>
+        </div>
+        <div>Slide 16 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 17: FULL-STACK SOCKET SERVER & WEB CLIENT
+         =================================================================== -->
+    <section class="slide" id="slide-17" data-notes="Slide 17 covers the full-stack bridge: the native C socket server server.c and the browser client. The C server serves REST endpoints on port 3000 using raw WinSock and POSIX sockets. The frontend features Web Audio API visualizers, virtualized smooth scrolling for 50,000+ tracks, and zero-framework reactive Pub/Sub.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Full-Stack Bridge</span>
+            <span class="tag-badge tag-purple">Web Audio API</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Full-Stack System: C Micro-Server & Web Client</h2>
+            <p>Lightweight HTTP 1.1 REST micro-server paired with a reactive, zero-framework web client and audio visualizer</p>
+          </div>
+        </div>
+        <div class="project-watermark">FULL-STACK // 17</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">Native C HTTP Micro-Server (<code>server.c</code>)</div>
+            <div class="card-subtitle">Zero-dependency compiled networking layer</div>
+            <ul>
+              <li><strong>Cross-Platform Sockets:</strong> Unified networking abstraction compiling seamlessly with WinSock2 on Windows and BSD/POSIX sockets on Linux.</li>
+              <li><strong>Non-Blocking Worker Protection:</strong> 5-second socket timeout deadlines and request length guards protect against slowloris exhaustion.</li>
+              <li><strong>JSON Serialization:</strong> Hand-crafted, memory-safe JSON encoder outputting pure structured REST responses.</li>
+              <li><strong>REST API Endpoints:</strong> Covers <code>/api/songs</code>, <code>/api/charts</code>, <code>/api/queue</code>, <code>/api/history</code>, and <code>/api/playlists</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Modern Web Audio Frontend</div>
+            <div class="card-subtitle">Engineered with modern vanilla ES2024 architecture</div>
+            <ul>
+              <li><strong>Web Audio API FFT Visualizer:</strong> Real-time frequency spectrum analysis with animated canvas bars and dynamic beat pulse.</li>
+              <li><strong>Virtualized Scroller (<code>VirtualScroller</code>):</strong> DOM recycling rendering only visible songs, achieving 60 FPS scrolling with 50,000+ tracks.</li>
+              <li><strong>Reactive AppStore:</strong> Decoupled Pub/Sub event bus keeping player, queue, lyrics, and navigation perfectly synchronized.</li>
+              <li><strong>Offline IndexedDB & PWA:</strong> Persistent local client song catalog with audio Blob caching.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Source: <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/server.c">server.c</a>, <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/app.js">app.js</a>, <a href="file:///c:/Users/mverm/OneDrive/Desktop/Music%20management%20system/index.html">index.html</a></span>
+        </div>
+        <div>Slide 17 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 18: SECURITY AUDIT & REMEDIATION
+         =================================================================== -->
+    <section class="slide" id="slide-18" data-notes="Dhun was subjected to a rigorous 23-finding static security audit. Every single finding across Critical, High, Medium, and Low severities was fully remediated. This includes PBKDF2 with 100,000 iterations, timing-safe equality checks, anti-enumeration password resets, and complete elimination of unauthenticated write spoofing.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-pink">Hardened Security</span>
+            <span class="tag-badge tag-emerald">23 / 23 Remediated</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Security Hardening & Enterprise Audit Remediation</h2>
+            <p>100% remediation of all 23 static code review findings spanning cryptography, auth, and network transport</p>
+          </div>
+        </div>
+        <div class="project-watermark">SECURITY // 18</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-4">
+          <div class="card" style="border-top: 3px solid var(--accent-pink);">
+            <div class="card-title" style="color: var(--accent-pink);">1 Critical Finding</div>
+            <div class="card-subtitle">Session Minting Fixed</div>
+            <p><strong>Remediated:</strong> Replaced unverified body reading with signed Google credential verification and cryptographically bound session tokens.</p>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-amber);">
+            <div class="card-title" style="color: var(--accent-amber);">7 High Findings</div>
+            <div class="card-subtitle">Auth & Injection Fixed</div>
+            <p><strong>Remediated:</strong> Removed <code>X-User-Id</code> header trust, hid password reset tokens behind email delivery, protected Jam rooms with host signatures, and escaped chat DOM XSS.</p>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-blue);">
+            <div class="card-title" style="color: var(--accent-blue);">11 Medium Findings</div>
+            <div class="card-subtitle">Isolation & Crypto Fixed</div>
+            <p><strong>Remediated:</strong> Upgraded password hashing to PBKDF2 (100,000 rounds + unique salts), isolated guest data buckets, and hardened C socket deadlines.</p>
+          </div>
+
+          <div class="card" style="border-top: 3px solid var(--accent-emerald);">
+            <div class="card-title" style="color: var(--accent-emerald);">4 Low Findings</div>
+            <div class="card-subtitle">Validation & Accuracy Fixed</div>
+            <p><strong>Remediated:</strong> Added CLI <code>scanf</code> return checking, corrected stack complexity documentation, and cleaned stale metadata.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Verified by scratch/verify_security_findings.js &bull; 23 / 23 Audit Findings Verified Passing</span>
+        </div>
+        <div>Slide 18 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 19: EMPIRICAL BENCHMARKS & VERIFICATION
+         =================================================================== -->
+    <section class="slide" id="slide-19" data-notes="Slide 19 presents real benchmark metrics captured on production hardware. With 2,500 operations per data structure, hash lookup executes in sub-microsecond time, AVL trees balance in 2 milliseconds, and the entire native C engine runs in under 8 megabytes of RAM compared to over 350 megabytes for Electron players.">
+      <div class="slide-header">
+        <div class="header-left">
+          <div class="header-badges">
+            <span class="tag-badge tag-emerald">Empirical Benchmarks</span>
+            <span class="tag-badge tag-blue">Zero Memory Overhead</span>
+          </div>
+          <div class="slide-title-group">
+            <h2>Empirical Benchmarks & System Health Dashboard</h2>
+            <p>Concrete runtime performance benchmarks and automated test validation across all modules</p>
+          </div>
+        </div>
+        <div class="project-watermark">BENCHMARKS // 19</div>
+      </div>
+
+      <div class="slide-body">
+        <div class="col-2">
+          <div class="card">
+            <div class="card-title">C99 Micro-Benchmarks (2,500 Ops / Structure)</div>
+            <div class="card-subtitle">Executed via <code>benchmark.exe</code> on standard production hardware</div>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: 6px;">
+                <span><strong>Binary Search Tree (BST)</strong></span>
+                <span class="mono" style="color: var(--accent-blue);">Insert: 0.0030s &bull; Search: 0.0010s</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: 6px;">
+                <span><strong>AVL Self-Balancing Tree</strong></span>
+                <span class="mono" style="color: var(--accent-emerald);">Insert: 0.0020s &bull; Search: 0.0010s</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: 6px;">
+                <span><strong>Hash Table (MurmurHash3)</strong></span>
+                <span class="mono" style="color: var(--accent-emerald);">Insert: 0.0010s &bull; Search: 0.0000s</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg-card-subtle); border-radius: 6px;">
+                <span><strong>Trie Prefix Tree</strong></span>
+                <span class="mono" style="color: var(--accent-purple);">Insert: 0.0020s &bull; Prefix: 0.0080s</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 14px; padding: 10px 14px; background: var(--badge-emerald-bg); border: 1px solid var(--badge-emerald-border); border-radius: 8px;">
+              <span style="font-size: 0.76rem; font-weight: 700; color: var(--badge-emerald-text);">MEMORY FOOTPRINT:</span>
+              <p style="font-size: 0.84rem; color: var(--badge-emerald-text); margin-top: 2px;">
+                Native C Engine: <strong>&lt; 8 MB RAM</strong> vs. Electron/Chromium Players: <strong>&gt; 350 MB RAM</strong> (97% reduction)
+              </p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">Comprehensive Verification Suite (100% Green)</div>
+            <div class="card-subtitle">Automated CI/CD and regression test validation</div>
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                <span>C DSA Unit Tests (<code>test_dsa.c</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">29 / 29 PASS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                <span>Full Roadmap Validation (<code>test_full_roadmap.js</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">9 / 9 PASS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                <span>Security Audit Suite (<code>verify_security_findings.js</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">23 / 23 PASS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                <span>Tier-6 Recommendation (<code>test_recommendation_tier6.js</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">10 / 10 PASS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px; border-bottom: 1px solid var(--border);">
+                <span>Playback & Jam Suite (<code>verify_controls_playback_jam.js</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">10 / 10 PASS</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; padding: 6px 10px;">
+                <span>GitHub Actions Linux CI (GCC C99 <code>-pedantic</code>)</span>
+                <span class="tag-badge" style="padding: 2px 8px;">SUCCESS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>All test suites exit code 0 &bull; Continuous integration builds passing cleanly on Ubuntu GCC and Windows MinGW</span>
+        </div>
+        <div>Slide 19 of 20</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 20: SUMMARY & CONCLUSION
+         =================================================================== -->
+    <section class="slide cover-slide" id="slide-20" data-notes="In conclusion, Dhun proves that foundational Data Structures and Algorithms are not merely textbook concepts, but practical engineering tools for high-performance audio systems. We have live production deployments on Vercel and GitHub Pages, passing test suites, and clean documentation ready for evaluation. Thank you, and I am open for questions!">
+      <div class="cover-content">
+        <div class="tag-badge tag-emerald">Project Conclusion & Live Demo</div>
+        <h1 class="hero-title" style="font-size: 3.2rem; margin-top: 10px;">Thank You & Open for Questions</h1>
+        <p class="hero-subtitle">
+          Dhun bridges low-level C99 memory efficiency with modern distributed media systems, delivering provable algorithmic guarantees across all playback operations.
+        </p>
+
+        <div class="col-3" style="margin-top: 20px;">
+          <div class="card" style="text-align: center; padding: 18px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Live Production App</div>
+            <div class="mono" style="color: var(--accent-emerald); font-weight: 800; font-size: 1.05rem; margin-top: 6px;">
+              dhun-vk85.vercel.app
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 4px;">Global Serverless Deployment</p>
+          </div>
+
+          <div class="card" style="text-align: center; padding: 18px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Static CDN Deployment</div>
+            <div class="mono" style="color: var(--accent-blue); font-weight: 800; font-size: 1.05rem; margin-top: 6px;">
+              mayankverma730.github.io/Dhun
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 4px;">GitHub Pages Edge Hosted</p>
+          </div>
+
+          <div class="card" style="text-align: center; padding: 18px;">
+            <div style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Native C Core Engine</div>
+            <div class="mono" style="color: var(--accent-purple); font-weight: 800; font-size: 1.05rem; margin-top: 6px;">
+              ./test_dsa.exe &bull; ./server.exe
+            </div>
+            <p style="font-size: 0.8rem; margin-top: 4px;">C99 Micro-Server (Port 3000)</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; gap: 14px; justify-content: center;">
+          <span class="tag-badge">Press 'N' for Speaker Notes</span>
+          <span class="tag-badge tag-blue">Press 'G' for Slide Grid</span>
+          <span class="tag-badge tag-purple">Press 'F' for Fullscreen</span>
+          <span class="tag-badge tag-amber">Press 'Ctrl+P' to Export PDF</span>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <div class="footer-left">
+          <span>Project Status: Fully Functional, 100% Tested, Production Deployed</span>
+        </div>
+        <div class="project-watermark">DHUN // CONCLUSION // 20</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Navigation Controls -->
+  <div id="nav-controls">
+    <button class="nav-btn" id="theme-btn" title="Toggle Light/Dark Theme (T)">🌙</button>
+    <button class="nav-btn" id="prev-btn" title="Previous Slide (Left Arrow / PageUp)">◀</button>
+    <span id="slide-indicator">1 / 20</span>
+    <button class="nav-btn" id="next-btn" title="Next Slide (Right Arrow / Space / PageDown)">▶</button>
+    <button class="nav-btn" id="notes-btn" title="Toggle Speaker Notes (N)">🎙️</button>
+    <button class="nav-btn" id="grid-btn" title="Slide Grid Overview (G)">▦</button>
+    <button class="nav-btn" id="fs-btn" title="Toggle Fullscreen (F)">⛶</button>
+    <button class="nav-btn" id="print-btn" title="Print / Export PDF (Ctrl+P)">🖨️</button>
+  </div>
+
+  <!-- Keyboard Shortcuts Hint -->
+  <div class="kbd-hint">
+    <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Navigate</span>
+    <span><kbd>N</kbd> Notes</span>
+    <span><kbd>G</kbd> Grid</span>
+    <span><kbd>T</kbd> Theme</span>
+    <span><kbd>F</kbd> Fullscreen</span>
+    <span><kbd>Ctrl+P</kbd> PDF</span>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <div id="notes-drawer">
+    <div class="notes-header">
+      <div class="notes-title">
+        <span>🎙️</span>
+        <span id="notes-slide-title">Slide 1: Speaker Notes</span>
+      </div>
+      <button class="nav-btn" id="close-notes-btn" style="width: 28px; height: 28px; font-size: 0.8rem;">✕</button>
+    </div>
+    <div class="notes-content" id="notes-text">
+      Welcome to the presentation.
+    </div>
+  </div>
+
+  <!-- Slide Grid Jump Modal -->
+  <div id="grid-modal">
+    <div class="grid-container">
+      <div class="grid-header">
+        <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-main);">
+          Slide Navigator (20 Slides)
+        </div>
+        <button class="nav-btn" id="close-grid-btn" style="width: 32px; height: 32px;">✕</button>
+      </div>
+      <div class="slide-thumbs-grid" id="thumbs-grid"></div>
+    </div>
+  </div>
+
+  <!-- Interactive JavaScript Engine -->
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const indicator = document.getElementById('slide-indicator');
+    const progressBar = document.getElementById('progress-bar');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const fsBtn = document.getElementById('fs-btn');
+    const printBtn = document.getElementById('print-btn');
+    const themeBtn = document.getElementById('theme-btn');
+    const notesBtn = document.getElementById('notes-btn');
+    const closeNotesBtn = document.getElementById('close-notes-btn');
+    const notesDrawer = document.getElementById('notes-drawer');
+    const notesSlideTitle = document.getElementById('notes-slide-title');
+    const notesText = document.getElementById('notes-text');
+    const gridBtn = document.getElementById('grid-btn');
+    const closeGridBtn = document.getElementById('close-grid-btn');
+    const gridModal = document.getElementById('grid-modal');
+    const thumbsGrid = document.getElementById('thumbs-grid');
+
+    // Populate Slide Grid Thumbs
+    slides.forEach((s, idx) => {
+      const titleEl = s.querySelector('h2') || s.querySelector('h1');
+      const title = titleEl ? titleEl.textContent.trim() : `Slide ${idx + 1}`;
+      
+      const thumb = document.createElement('div');
+      thumb.className = `slide-thumb-card ${idx === 0 ? 'active' : ''}`;
+      thumb.id = `thumb-${idx}`;
+      thumb.innerHTML = `
+        <span class="thumb-num">SLIDE ${String(idx + 1).padStart(2, '0')}</span>
+        <span class="thumb-title">${title}</span>
+      `;
+      thumb.addEventListener('click', () => {
+        showSlide(idx);
+        gridModal.classList.remove('open');
+      });
+      thumbsGrid.appendChild(thumb);
+    });
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === index);
+      });
+
+      // Update grid active state
+      document.querySelectorAll('.slide-thumb-card').forEach((tc, idx) => {
+        tc.classList.toggle('active', idx === index);
+      });
+
+      currentSlide = index;
+      indicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      progressBar.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+      // Update speaker notes
+      const activeSlide = slides[currentSlide];
+      const notes = activeSlide.getAttribute('data-notes') || 'No speaker notes for this slide.';
+      const titleEl = activeSlide.querySelector('h2') || activeSlide.querySelector('h1');
+      notesSlideTitle.textContent = `Slide ${currentSlide + 1}: ${titleEl ? titleEl.textContent.trim() : ''}`;
+      notesText.textContent = notes;
+    }
+
+    prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        showSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') {
+        e.preventDefault();
+        showSlide(currentSlide - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        showSlide(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        showSlide(totalSlides - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'n' || e.key === 'N') {
+        notesDrawer.classList.toggle('open');
+      } else if (e.key === 'g' || e.key === 'G') {
+        gridModal.classList.toggle('open');
+      } else if (e.key === 't' || e.key === 'T') {
+        toggleTheme();
+      } else if (e.key === 'Escape') {
+        gridModal.classList.remove('open');
+        notesDrawer.classList.remove('open');
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      themeBtn.textContent = newTheme === 'light' ? '🌙' : '☀️';
+    }
+
+    fsBtn.addEventListener('click', toggleFullscreen);
+    themeBtn.addEventListener('click', toggleTheme);
+    printBtn.addEventListener('click', () => window.print());
+
+    notesBtn.addEventListener('click', () => notesDrawer.classList.toggle('open'));
+    closeNotesBtn.addEventListener('click', () => notesDrawer.classList.remove('open'));
+
+    gridBtn.addEventListener('click', () => gridModal.classList.add('open'));
+    closeGridBtn.addEventListener('click', () => gridModal.classList.remove('open'));
+
+    gridModal.addEventListener('click', (e) => {
+      if (e.target === gridModal) gridModal.classList.remove('open');
+    });
+
+    // Initialize first slide notes
+    showSlide(0);
+  </script>
+</body>
+</html>

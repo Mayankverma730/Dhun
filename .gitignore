@@ -26,3 +26,5 @@ npm-debug.log*
 .vercel
 
 scratch/
+.build_pptx/
+output/

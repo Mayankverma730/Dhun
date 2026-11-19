@@ -206,6 +206,7 @@ function initYouTubePlayer() {
     ytPlayer = new YT.Player('yt-hidden-player', {
       height: '100%',
       width: '100%',
+      host: 'https://www.youtube.com',
       videoId: ytPendingVideoId || 'fsiPzT50ZiM',
       playerVars: {
         autoplay: ytPendingVideoId ? 1 : 0,
@@ -403,7 +404,7 @@ function embedDirectYTFrame(videoId) {
   
   const originParam = location.origin;
   container.innerHTML = `<iframe id="yt-direct-iframe" width="100%" height="100%" 
-    src="https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&iv_load_policy=3&enablejsapi=1&cc_load_policy=0&vq=hd1080&origin=${encodeURIComponent(originParam)}" 
+    src="https://www.youtube.com/embed/${videoId}?autoplay=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&iv_load_policy=3&cc_load_policy=0&vq=hd1080&origin=${encodeURIComponent(originParam)}" 
     title="YouTube Audio Stream" frameborder="0" 
     referrerpolicy="strict-origin-when-cross-origin"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
@@ -492,12 +493,12 @@ function playYTVideo(videoId) {
   if (!ytPlayerReady || !ytPlayer || !ytPlayer.loadVideoById) {
     ytPendingVideoId = videoId;
     initYouTubePlayer();
-    // Direct embed fallback if API is blocked or slow
+    // Direct embed fallback ONLY if API is blocked or unavailable
     setTimeout(() => {
-      if (!ytPlayerReady && ytPendingVideoId === videoId) {
+      if (!ytPlayerReady && ytPendingVideoId === videoId && (!window.YT || !window.YT.Player)) {
         embedDirectYTFrame(videoId);
       }
-    }, 1200);
+    }, 5000);
     return;
   }
 
@@ -1282,10 +1283,18 @@ const STALE_VIDEO_IDS = new Set([
 ]);
 
 const STALE_REPLACEMENTS = {
+  'd5gf9dXHeG4': 'cl0a3i2wFcc',
+  'edZZ0mFwZ-M': 'cl0a3i2wFcc',
+  'bO69qXl6R4g': 'cl0a3i2wFcc',
+  '47dwt3_yC3s': 'cl0a3i2wFcc',
+  'm4rU4Xk2h5s': 'cl0a3i2wFcc',
+  '8nK_4VfFpYc': 'cl0a3i2wFcc',
   'cl34XmaN4U8': 'cl0a3i2wFcc',
   'bfIqG8a1sHY': 'cl0a3i2wFcc',
-  '8nK_4VfFpYc': 'cl0a3i2wFcc',
-  'm4rU4Xk2h5s': 'cl0a3i2wFcc'
+  'mt9xg0mmt68': 'cl0a3i2wFcc',
+  'Grr0Exhy-lQ': 'cl0a3i2wFcc',
+  '4K-V-n7D_b0': 'cl0a3i2wFcc',
+  'GxldQ9GyXfY': 'cl0a3i2wFcc'
 };
 
 function isValidYouTubeVideoId(v) {
@@ -1297,64 +1306,95 @@ function isValidYouTubeVideoId(v) {
 
 function getValidThumbnailUrl(thumbnail, videoId) {
   if (thumbnail && typeof thumbnail === 'string') {
-    if (thumbnail.includes('/vi/undefined') || thumbnail.includes('/vi//') || thumbnail.includes('undefined.jpg')) {
+    const trimmedThumb = thumbnail.trim();
+    if (trimmedThumb.includes('/vi/undefined') || trimmedThumb.includes('/vi//') || trimmedThumb.includes('undefined.jpg')) {
       // invalid
-    } else if (thumbnail.includes('/vi/')) {
-      const m = thumbnail.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
+    } else if (trimmedThumb.includes('/vi/')) {
+      const m = trimmedThumb.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
       if (m && m[1]) {
-        if (isValidYouTubeVideoId(m[1])) return `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
+        if (isValidYouTubeVideoId(m[1]) && !STALE_VIDEO_IDS.has(m[1]) && !STALE_REPLACEMENTS[m[1]]) {
+          return `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
+        }
         const rep = STALE_REPLACEMENTS[m[1]] || 'cl0a3i2wFcc';
         return `https://i.ytimg.com/vi/${rep}/hqdefault.jpg`;
       }
-    } else if (thumbnail.startsWith('http://') || thumbnail.startsWith('https://') || thumbnail.startsWith('blob:') || thumbnail.startsWith('data:') || thumbnail.endsWith('.jpg') || thumbnail.endsWith('.png')) {
-      return thumbnail;
+    } else if (trimmedThumb.startsWith('http://') || trimmedThumb.startsWith('https://') || trimmedThumb.startsWith('blob:') || trimmedThumb.startsWith('data:') || trimmedThumb.endsWith('.jpg') || trimmedThumb.endsWith('.png') || trimmedThumb.endsWith('.webp')) {
+      return trimmedThumb;
     }
   }
   if (videoId) {
     const trimmed = typeof videoId === 'string' ? videoId.trim() : '';
-    if (isValidYouTubeVideoId(trimmed)) {
-      return `https://i.ytimg.com/vi/${trimmed}/hqdefault.jpg`;
+    const cleanVid = trimmed.startsWith('yt_') ? trimmed.replace('yt_', '') : trimmed;
+    if (isValidYouTubeVideoId(cleanVid) && !STALE_VIDEO_IDS.has(cleanVid) && !STALE_REPLACEMENTS[cleanVid]) {
+      return `https://i.ytimg.com/vi/${cleanVid}/hqdefault.jpg`;
     }
-    const rep = STALE_REPLACEMENTS[trimmed] || (STALE_VIDEO_IDS.has(trimmed) ? 'cl0a3i2wFcc' : null);
+    const rep = STALE_REPLACEMENTS[cleanVid] || (STALE_VIDEO_IDS.has(cleanVid) ? 'cl0a3i2wFcc' : null);
     if (rep) return `https://i.ytimg.com/vi/${rep}/hqdefault.jpg`;
   }
   return ALBUM_IMGS[0];
 }
 
+function getSongThumbnail(s) {
+  if (!s) return ALBUM_IMGS[0];
+  if (typeof s === 'string') return imgFor(s);
+  return getValidThumbnailUrl(s.thumbnail, s.videoId || s.id);
+}
+
 function sanitizeSongObject(s) {
   if (!s || typeof s !== 'object') return s;
-  if (s.videoId && (STALE_VIDEO_IDS.has(s.videoId) || STALE_REPLACEMENTS[s.videoId])) {
-    s.videoId = STALE_REPLACEMENTS[s.videoId] || 'cl0a3i2wFcc';
-    s.thumbnail = `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`;
+  if (s.videoId) {
+    const vid = String(s.videoId).trim();
+    if (STALE_VIDEO_IDS.has(vid) || STALE_REPLACEMENTS[vid]) {
+      s.videoId = STALE_REPLACEMENTS[vid] || 'cl0a3i2wFcc';
+      s.thumbnail = `https://i.ytimg.com/vi/${s.videoId}/hqdefault.jpg`;
+    }
+  }
+  if (s.id && typeof s.id === 'string' && s.id.startsWith('yt_')) {
+    const vid = s.id.replace('yt_', '').trim();
+    if (STALE_VIDEO_IDS.has(vid) || STALE_REPLACEMENTS[vid]) {
+      const rep = STALE_REPLACEMENTS[vid] || 'cl0a3i2wFcc';
+      s.id = `yt_${rep}`;
+      s.videoId = rep;
+      s.thumbnail = `https://i.ytimg.com/vi/${rep}/hqdefault.jpg`;
+    }
   }
   if (s.thumbnail && typeof s.thumbnail === 'string') {
     if (s.thumbnail.includes('cl34XmaN4U8') || [...STALE_VIDEO_IDS].some(id => s.thumbnail.includes(id))) {
-      s.thumbnail = 'https://i.ytimg.com/vi/cl0a3i2wFcc/hqdefault.jpg';
+      const m = s.thumbnail.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
+      const rep = (m && m[1] && STALE_REPLACEMENTS[m[1]]) ? STALE_REPLACEMENTS[m[1]] : 'cl0a3i2wFcc';
+      s.thumbnail = `https://i.ytimg.com/vi/${rep}/hqdefault.jpg`;
+      if (!s.videoId || STALE_VIDEO_IDS.has(s.videoId)) {
+        s.videoId = rep;
+      }
     }
   }
   return s;
 }
 
-// Automatically sanitize any stale video IDs from cached storage
+// Automatically sanitize any stale video IDs from cached storage across all keys
 try {
   if (typeof localStorage !== 'undefined') {
-    const rawYt = localStorage.getItem('dhun_yt_songs');
-    if (rawYt && (rawYt.includes('cl34XmaN4U8') || [...STALE_VIDEO_IDS].some(id => rawYt.includes(id)))) {
-      const parsed = JSON.parse(rawYt);
-      for (const k in parsed) {
-        if (parsed[k] && (parsed[k].videoId === 'cl34XmaN4U8' || STALE_VIDEO_IDS.has(parsed[k].videoId))) {
-          parsed[k].videoId = 'cl0a3i2wFcc';
-          parsed[k].thumbnail = 'https://i.ytimg.com/vi/cl0a3i2wFcc/hqdefault.jpg';
-        }
-      }
-      localStorage.setItem('dhun_yt_songs', JSON.stringify(parsed));
-    }
-    const rawClient = localStorage.getItem('dhun_client_songs');
-    if (rawClient && (rawClient.includes('cl34XmaN4U8') || [...STALE_VIDEO_IDS].some(id => rawClient.includes(id)))) {
-      const parsed = JSON.parse(rawClient);
-      if (Array.isArray(parsed)) {
-        parsed.forEach(sanitizeSongObject);
-        localStorage.setItem('dhun_client_songs', JSON.stringify(parsed));
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      const raw = localStorage.getItem(k);
+      if (raw && (raw.includes('cl34XmaN4U8') || [...STALE_VIDEO_IDS].some(id => raw.includes(id)))) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(sanitizeSongObject);
+            localStorage.setItem(k, JSON.stringify(parsed));
+          } else if (parsed && typeof parsed === 'object') {
+            for (const subK in parsed) {
+              if (Array.isArray(parsed[subK])) {
+                parsed[subK].forEach(sanitizeSongObject);
+              } else if (parsed[subK] && typeof parsed[subK] === 'object') {
+                sanitizeSongObject(parsed[subK]);
+              }
+            }
+            localStorage.setItem(k, JSON.stringify(parsed));
+          }
+        } catch (e) {}
       }
     }
   }
@@ -1363,70 +1403,34 @@ try {
 function imgFor(id) {
   if (!id && id !== 0) return ALBUM_IMGS[0];
 
-  // If a full image URL or data URI is passed directly
+  // If a full song object was passed
+  if (id && typeof id === 'object') {
+    return getSongThumbnail(id);
+  }
+
+  // If a string (URL or video ID or prefix)
   if (typeof id === 'string') {
-    if (id.includes('/vi/undefined') || id.includes('/vi//') || id.includes('undefined.jpg')) {
-      return ALBUM_IMGS[0];
-    }
-    // Intercept any YouTube /vi/ thumbnail to guard against stale video IDs
-    if (id.includes('/vi/')) {
-      const m = id.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
-      if (m && m[1]) {
-        if (!isValidYouTubeVideoId(m[1])) {
-          const rep = STALE_REPLACEMENTS[m[1]] || 'cl0a3i2wFcc';
-          return `https://i.ytimg.com/vi/${rep}/hqdefault.jpg`;
-        }
-        return `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
-      }
-      return ALBUM_IMGS[0];
-    }
-    if (id.startsWith('https://i.ytimg.com') || id.startsWith('https://img.youtube.com') || id.startsWith('blob:') || id.startsWith('data:')) {
-      return id;
-    }
-    // If YouTube ID prefix:
-    if (id.startsWith('yt_')) {
-      const vid = id.replace('yt_', '');
-      if (isValidYouTubeVideoId(vid)) return `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-      return ALBUM_IMGS[0];
-    }
-    if (id.endsWith('.jpg') || id.endsWith('.png') || id.endsWith('.webp') || id.endsWith('.svg')) {
-      return id;
-    }
+    return getValidThumbnailUrl(id, id);
   }
 
   // 1. Check pcSongAudioMap first (authoritative map for YouTube & local tracks)
   const ytData = pcSongAudioMap.get(id) || pcSongAudioMap.get(Number(id)) || pcSongAudioMap.get(String(id));
   if (ytData) {
-    if (ytData.videoId && isValidYouTubeVideoId(ytData.videoId)) {
-      const thumb = `https://i.ytimg.com/vi/${ytData.videoId}/hqdefault.jpg`;
-      ytCoverArtCache.set(id, thumb);
-      return thumb;
-    }
-    if (ytData.thumbnail && (ytData.thumbnail.startsWith('http://') || ytData.thumbnail.startsWith('https://')) && !ytData.thumbnail.includes('/vi/undefined')) {
-      if (ytData.thumbnail.includes('/vi/')) {
-        const m = ytData.thumbnail.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
-        if (m && m[1] && isValidYouTubeVideoId(m[1])) {
-          const thumb = `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
-          ytCoverArtCache.set(id, thumb);
-          return thumb;
-        }
-      }
-      return ytData.thumbnail;
-    }
+    return getValidThumbnailUrl(ytData.thumbnail, ytData.videoId);
   }
 
   // 2. Check in-memory thumbnail cache
   if (ytCoverArtCache.has(id)) {
     const c = ytCoverArtCache.get(id);
-    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return c;
+    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return getValidThumbnailUrl(c, id);
   }
   if (ytCoverArtCache.has(Number(id))) {
     const c = ytCoverArtCache.get(Number(id));
-    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return c;
+    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return getValidThumbnailUrl(c, id);
   }
   if (ytCoverArtCache.has(String(id))) {
     const c = ytCoverArtCache.get(String(id));
-    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return c;
+    if (c && !c.startsWith('/vi/') && !c.includes('/vi/undefined')) return getValidThumbnailUrl(c, id);
   }
 
   // 3. Check localStorage 'dhun_yt_songs'
@@ -1436,23 +1440,7 @@ function imgFor(id) {
       const parsed = JSON.parse(raw);
       const item = parsed[id] || parsed[String(id)] || parsed[Number(id)];
       if (item) {
-        if (item.videoId && isValidYouTubeVideoId(item.videoId)) {
-          const thumb = `https://i.ytimg.com/vi/${item.videoId}/hqdefault.jpg`;
-          ytCoverArtCache.set(id, thumb);
-          return thumb;
-        }
-        if (item.thumbnail && !item.thumbnail.startsWith('/vi/') && !item.thumbnail.includes('/vi/undefined')) {
-          if (item.thumbnail.includes('/vi/')) {
-            const m = item.thumbnail.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
-            if (m && m[1] && isValidYouTubeVideoId(m[1])) {
-              const thumb = `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
-              ytCoverArtCache.set(id, thumb);
-              return thumb;
-            }
-          }
-          ytCoverArtCache.set(id, item.thumbnail);
-          return item.thumbnail;
-        }
+        return getValidThumbnailUrl(item.thumbnail, item.videoId);
       }
     }
   } catch(e){}
@@ -1460,43 +1448,11 @@ function imgFor(id) {
   // 4. Look up song object in state.songs
   const song = (state.songs || []).find(s => s.id === id || s.id === Number(id) || String(s.id) === String(id));
   if (song) {
-    if (song.videoId && isValidYouTubeVideoId(song.videoId)) {
-      const thumb = `https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg`;
-      ytCoverArtCache.set(id, thumb);
-      return thumb;
-    }
-    if (song.thumbnail && !song.thumbnail.startsWith('/vi/') && !song.thumbnail.includes('/vi/undefined')) {
-      if (song.thumbnail.includes('/vi/')) {
-        const m = song.thumbnail.match(/\/vi\/([a-zA-Z0-9_-]{11})\b/);
-        if (m && m[1] && isValidYouTubeVideoId(m[1])) {
-          const thumb = `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
-          ytCoverArtCache.set(id, thumb);
-          return thumb;
-        }
-      }
-      ytCoverArtCache.set(id, song.thumbnail);
-      return song.thumbnail;
-    }
-
-    // 5. Match by title & artist in YTMusicAPI
-    if (typeof YTMusicAPI !== 'undefined' && YTMusicAPI.getVideoIdForTrack) {
-      const vid = YTMusicAPI.getVideoIdForTrack(song.title, song.artist);
-      if (vid && isValidYouTubeVideoId(vid)) {
-        const thumb = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
-        ytCoverArtCache.set(id, thumb);
-        const entry = { ...(pcSongAudioMap.get(id) || {}), isYT: true, videoId: vid, thumbnail: thumb, title: song.title, artist: song.artist };
-        pcSongAudioMap.set(id, entry);
-        saveYTSongToStorage(id, entry);
-        return thumb;
-      }
-    }
-
-    // 6. Asynchronously resolve and cache YouTube Music album art in background
-    fetchYTAlbumArtForSong(song);
+    return getValidThumbnailUrl(song.thumbnail, song.videoId);
   }
 
   if (typeof id === 'number') {
-    return ALBUM_IMGS[id % ALBUM_IMGS.length];
+    return ALBUM_IMGS[Math.abs(id) % ALBUM_IMGS.length];
   }
   return ALBUM_IMGS[0];
 }
@@ -3715,13 +3671,27 @@ function loadUserProfileLibrary(user, autoGenerateIfEmpty = true) {
   } catch (e) {}
 
   if (Array.isArray(songs) && songs.length > 0) {
+    let mutated = false;
+    songs.forEach(s => {
+      if (!s) return;
+      const bVid = s.videoId;
+      const bThumb = s.thumbnail;
+      sanitizeSongObject(s);
+      if (s.videoId !== bVid || s.thumbnail !== bThumb) mutated = true;
+    });
+    if (mutated) {
+      try {
+        localStorage.setItem(key, JSON.stringify(songs));
+        localStorage.setItem('dhun_client_songs', JSON.stringify(songs));
+      } catch (e) {}
+    }
     // Populate pcSongAudioMap for all YT tracks
     songs.forEach(s => {
       if (s && s.videoId && !pcSongAudioMap.has(s.id)) {
         const ytData = {
           isYT: true,
           videoId: s.videoId,
-          thumbnail: getValidThumbnailUrl(s.thumbnail, s.videoId),
+          thumbnail: getSongThumbnail(s),
           durationSec: s.durationSec || 210,
           title: s.title,
           artist: s.artist,
@@ -4825,6 +4795,18 @@ async function pullProfileFromCloud(onDone) {
 
     const handlePayloadData = (data) => {
       if (!data || !data.email || data.email.toLowerCase().trim() !== user.email.toLowerCase().trim()) return false;
+
+      // Sanitize all incoming cloud songs and playlists against stale video IDs
+      if (Array.isArray(data.songs)) {
+        data.songs.forEach(sanitizeSongObject);
+      }
+      if (Array.isArray(data.playlists)) {
+        data.playlists.forEach(cp => {
+          if (Array.isArray(cp.songs)) {
+            cp.songs = cp.songs.map(s => (typeof s === 'object' ? sanitizeSongObject(s) : s));
+          }
+        });
+      }
 
       // Merge playlists
       const localPls = getUserPlaylistsFromStorage() || (state.playlists || []);
@@ -6540,7 +6522,7 @@ function renderRecommended() {
       <span class="st-num">${i+1}</span>
       <div class="st-title-col">
         <div class="st-thumb" style="background:${gradientFor(s.id)}">
-          <img src="${escapeHtmlAttr(s.thumbnail || imgFor(s.id))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}"/>
+          <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}" onerror="this.onerror=null;this.src='album1.jpg'"/>
         </div>
         <div>
           <p class="st-song-name">${escapeHtmlText(s.title)} ${isYTSong(s.id) ? '<span class="yt-badge">🔴 YT Music</span>' : ''}</p>
@@ -6580,7 +6562,7 @@ async function renderTrending() {
     <div class="trend-card" onclick="openPlayerById('${escapeHtmlAttr(String(s.id))}')">
       <span class="trend-rank">#${i+1}</span>
       <div class="trend-thumb" style="background:${gradientFor(s.id)}">
-        <img src="${s.thumbnail || imgFor(s.id)}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}"/>
+        <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}" onerror="this.onerror=null;this.src='album1.jpg'"/>
       </div>
       <p class="trend-name">${escapeHtmlText(s.title)}</p>
       <p class="trend-artist">${escapeHtmlText(s.artist)}</p>
@@ -6599,7 +6581,7 @@ function renderRecentlyPlayed() {
   container.innerHTML = recent.map(s => `
     <div class="recent-song" onclick="openPlayerById('${escapeHtmlAttr(String(s.id))}')">
       <div class="rs-thumb" style="background:${gradientFor(s.id)}">
-        <img src="${s.thumbnail || imgFor(s.id)}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}"/>
+        <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}" onerror="this.onerror=null;this.src='album1.jpg'"/>
       </div>
       <div class="rs-info">
         <p class="rs-name">${escapeHtmlText(s.title)}</p>
@@ -6759,7 +6741,7 @@ function renderRelated() {
     return `
     <div class="queue-item rec-item" onclick="openPlayerById('${songIdStr}')">
       <div class="qi-thumb" style="background:${gradientFor(s.id)}">
-        <img src="${s.thumbnail || imgFor(s.id)}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${songIdStr}"/>
+        <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${songIdStr}" onerror="this.onerror=null;this.src='album1.jpg'"/>
       </div>
       <div class="qi-info">
         <p class="qi-name">${escapeHtmlText(s.title)}</p>
@@ -6799,7 +6781,7 @@ function renderQueue() {
   list.innerHTML = state.queue.map((s, i) => `
     <div class="queue-item ${i===0?'active-queue':''}" onclick="openPlayerById('${escapeHtmlAttr(String(s.id))}')">
       <div class="qi-thumb" style="background:${gradientFor(s.id)}">
-        <img src="${s.thumbnail || imgFor(s.id)}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}"/>
+        <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}" onerror="this.onerror=null;this.src='album1.jpg'"/>
       </div>
       <div class="qi-info">
         <p class="qi-name">${escapeHtmlText(s.title)}</p>
@@ -7352,7 +7334,7 @@ function renderLibrary(songs) {
       <span class="st-num">${i + 1}</span>
       <div class="st-title-col">
         <div class="st-thumb" style="background:${gradientFor(s.id)}">
-          <img src="${escapeHtmlAttr(s.thumbnail || imgFor(s.id))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}"/>
+          <img src="${escapeHtmlAttr(getSongThumbnail(s))}" alt="${escapeHtmlAttr(s.title)}" data-song-id="${escapeHtmlAttr(String(s.id))}" onerror="this.onerror=null;this.src='album1.jpg'"/>
         </div>
         <div>
           <p class="st-song-name">${escapeHtmlText(s.title)} ${isYTSong(s.id) ? '<span class="yt-badge">🔴 YT Music</span>' : ''}</p>
@@ -11351,7 +11333,7 @@ function calculateSimilarDhun(currentSong) {
         genre: track.genre || 'Music',
         duration: track.duration || 3.5,
         durationSec: track.durationSec || 210,
-        thumbnail: track.thumbnail,
+        thumbnail: getValidThumbnailUrl(track.thumbnail, track.videoId),
         source: 'ytmusic'
       },
       score: track.score || 55,
@@ -11418,12 +11400,12 @@ function renderSimilarDhunUI(currentSong) {
   }
 
   const html = similarList.map(({ song: s, reason }) => {
-    const thumb = s.thumbnail || imgFor(s.id);
+    const thumb = getSongThumbnail(s);
     const songIdStr = escapeHtmlAttr(String(s.id));
     return `
       <div class="dhun-similar-card" onclick="openPlayerById('${songIdStr}')" title="Play ${escapeHtmlAttr(s.title)}">
         <div class="similar-left">
-          <img class="similar-thumb" src="${escapeHtmlAttr(thumb)}" alt="${escapeHtmlAttr(s.title)}" onerror="this.src='album1.jpg'" />
+          <img class="similar-thumb" src="${escapeHtmlAttr(thumb)}" alt="${escapeHtmlAttr(s.title)}" onerror="this.onerror=null;this.src='album1.jpg'" />
           <div class="similar-meta">
             <span class="similar-title">${escapeHtmlText(s.title)}</span>
             <span class="similar-artist">${escapeHtmlText(s.artist)}</span>
@@ -11709,12 +11691,12 @@ function renderAllFunctionsDashboard(song) {
       `;
     } else {
       container.innerHTML = similarList.slice(0, 2).map(({ song: s, reason }) => {
-        const thumb = s.thumbnail || imgFor(s.id);
+        const thumb = getSongThumbnail(s);
         const songIdStr = escapeHtmlAttr(String(s.id));
         return `
           <div class="dhun-similar-card" onclick="openPlayerById('${songIdStr}')" title="Play ${escapeHtmlAttr(s.title)}" style="padding:6px 9px">
             <div class="similar-left">
-              <img class="similar-thumb" src="${thumb}" alt="${escapeHtmlAttr(s.title)}" onerror="this.src='album1.jpg'" style="width:30px;height:30px" />
+              <img class="similar-thumb" src="${escapeHtmlAttr(thumb)}" alt="${escapeHtmlAttr(s.title)}" onerror="this.onerror=null;this.src='album1.jpg'" style="width:30px;height:30px" />
               <div class="similar-meta">
                 <span class="similar-title" style="font-size:12.5px">${escapeHtmlText(s.title)}</span>
                 <span class="similar-artist" style="font-size:11px">${escapeHtmlText(s.artist)}</span>
